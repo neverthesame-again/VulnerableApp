@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -149,7 +150,7 @@ public class VulnerableAppRestController {
      * @throws IOException if the ground truth cannot be read
      */
     @GetMapping
-    @RequestMapping("/scanner/sast")
+    @RequestMapping(value = "/scanner/sast", method = RequestMethod.GET)
     public List<ExpectedIssue> getSastScannerRelatedInformation() throws IOException {
         return expectedIssuesProvider.getExpectedIssues();
     }
