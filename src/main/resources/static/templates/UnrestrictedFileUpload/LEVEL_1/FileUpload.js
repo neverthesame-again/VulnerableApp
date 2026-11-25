@@ -11,7 +11,10 @@ function addingEventListenerToUploadImage() {
 addingEventListenerToUploadImage();
 
 function uploadImage(data) {
-  document.getElementById("uploaded_file_info").innerHTML = data.isValid
-    ? "File uploaded at location:" + data.content
-    : data.content;
+  var el = document.getElementById("uploaded_file_info");
+  if (data.isValid) {
+    el.textContent = "File uploaded at location:" + data.content;
+  } else {
+    el.textContent = data.content;
+  }
 }
