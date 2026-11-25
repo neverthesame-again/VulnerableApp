@@ -11,5 +11,6 @@ function addingEventListenerToPingButton() {
 addingEventListenerToPingButton();
 
 function pingUtilityCallback(data) {
-  document.getElementById("pingUtilityResponse").innerHTML = data.content;
+  // Use textContent to avoid interpreting received data as HTML, preventing XSS
+  document.getElementById("pingUtilityResponse").textContent = data.content;
 }
