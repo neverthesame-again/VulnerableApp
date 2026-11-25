@@ -107,6 +107,8 @@ services:
         - "1025"
       ports:
         - "8025:8025"
+      security_opt:
+        - no-new-privileges:true
       environment:
         - MP_MAX_MESSAGES=5000
         - MP_DATABASE=/data/mailpit.db
