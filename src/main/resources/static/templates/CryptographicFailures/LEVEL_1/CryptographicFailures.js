@@ -5,7 +5,11 @@ function loadChallenge() {
 
 function displayChallenge(data) {
   let challengeDiv = document.getElementById("challenge");
-  challengeDiv.innerHTML = "<strong>" + data.content + "</strong>";
+  // Safely set content by creating a <strong> element and assigning textContent to avoid XSS
+  while (challengeDiv.firstChild) { challengeDiv.removeChild(challengeDiv.firstChild); }
+  let strongElem = document.createElement('strong');
+  strongElem.textContent = data.content;
+  challengeDiv.appendChild(strongElem);
   if (data.isValid) {
     challengeDiv.className = "challenge-secure";
   } else {
@@ -22,7 +26,11 @@ function addingEventListenerToSubmitButton() {
 
       if (!password) {
         let resultDiv = document.getElementById("result");
-        resultDiv.innerHTML = "<strong>Please enter a password guess.</strong>";
+        // Safely set content using textContent inside a <strong> element
+        while (resultDiv.firstChild) { resultDiv.removeChild(resultDiv.firstChild); }
+        let strongElem = document.createElement('strong');
+        strongElem.textContent = 'Please enter a password guess.';
+        resultDiv.appendChild(strongElem);
         resultDiv.style.color = "red";
         return;
       }
@@ -41,10 +49,19 @@ function addingEventListenerToSubmitButton() {
 function appendResponseCallback(data) {
   let resultDiv = document.getElementById("result");
   if (data.isValid) {
-    resultDiv.innerHTML = "<strong>Result:</strong> " + data.content;
+    // Safely construct the result with a bold label and escaped content
+    while (resultDiv.firstChild) { resultDiv.removeChild(resultDiv.firstChild); }
+    let strongElem = document.createElement('strong');
+    strongElem.textContent = 'Result:';
+    resultDiv.appendChild(strongElem);
+    resultDiv.appendChild(document.createTextNode(' ' + data.content));
     resultDiv.className = "result-success";
   } else {
-    resultDiv.innerHTML = "<strong>Result:</strong> " + data.content;
+    while (resultDiv.firstChild) { resultDiv.removeChild(resultDiv.firstChild); }
+    let strongElem = document.createElement('strong');
+    strongElem.textContent = 'Result:';
+    resultDiv.appendChild(strongElem);
+    resultDiv.appendChild(document.createTextNode(' ' + data.content));
     resultDiv.className = "result-failure";
   }
 }
