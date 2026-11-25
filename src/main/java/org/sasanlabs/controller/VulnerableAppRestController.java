@@ -22,6 +22,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -70,7 +71,7 @@ public class VulnerableAppRestController {
      * @throws JsonProcessingException if the definitions cannot be processed
      */
     @GetMapping
-    @RequestMapping("/VulnerabilityDefinitions")
+    @RequestMapping(value = "/VulnerabilityDefinitions", method = RequestMethod.GET)
     public List<VulnerabilityDefinition> getVulnerabilityDefinitions()
             throws JsonProcessingException {
         return getAllSupportedEndPoints.getVulnerabilityDefinitions();
