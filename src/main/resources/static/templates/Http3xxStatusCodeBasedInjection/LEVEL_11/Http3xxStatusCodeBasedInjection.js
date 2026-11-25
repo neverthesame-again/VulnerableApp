@@ -23,16 +23,28 @@ function testLevel11Redirect(value) {
 
       if (response.status === 403) {
         return response.text().then(function (message) {
-          resultTitle.innerHTML =
-            '<span class="resultIcon">!</span><span>Redirect Blocked</span>';
+          while (resultTitle.firstChild) resultTitle.removeChild(resultTitle.firstChild);
+          const icon = document.createElement('span');
+          icon.className = 'resultIcon';
+          icon.textContent = '!';
+          const text = document.createElement('span');
+          text.textContent = 'Redirect Blocked';
+          resultTitle.appendChild(icon);
+          resultTitle.appendChild(text);
           resultMessage.textContent = message + ": " + value;
           resultBox.style.display = "block";
         });
       }
     })
     .catch(function () {
-      resultTitle.innerHTML =
-        '<span class="resultIcon">!</span><span>Redirect Blocked</span>';
+      while (resultTitle.firstChild) resultTitle.removeChild(resultTitle.firstChild);
+      const icon = document.createElement('span');
+      icon.className = 'resultIcon';
+      icon.textContent = '!';
+      const text = document.createElement('span');
+      text.textContent = 'Redirect Blocked';
+      resultTitle.appendChild(icon);
+      resultTitle.appendChild(text);
       resultMessage.textContent = "Unable to test redirect right now.";
       resultBox.style.display = "block";
     });
