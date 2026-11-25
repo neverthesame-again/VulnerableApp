@@ -243,7 +243,11 @@ function handleElementAutoSelection(vulnerableAppEndPointData, id = 0) {
   if (id === 0) {
     detailTitle.textContent = String(vulnerableAppEndPointData[id]["Description"]);
   } else {
-    innerMaster.innerHTML = "";
+    // Remove child nodes explicitly instead of assigning to innerHTML to avoid
+    // interpreting any HTML from untrusted data while preserving the clearing behavior.
+    while (innerMaster.firstChild) {
+      innerMaster.removeChild(innerMaster.firstChild);
+    }
   }
 
   vulnerabilitySelected = vulnerableAppEndPointData[id]["Name"];
