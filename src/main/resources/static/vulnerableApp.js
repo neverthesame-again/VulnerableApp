@@ -416,28 +416,41 @@ function _clearHelp() {
 
 function _addingEventListenerToShowHideHelpButton(vulnerableAppEndPointData) {
   document.getElementById("showHelp").addEventListener("click", function () {
-    document.getElementById("showHelp").disabled = true;
-    let helpText = "<ol>";
-    for (let index in vulnerableAppEndPointData[currentId][
-      "Detailed Information"
-    ][currentKey]["AttackVectors"]) {
-      let attackVector =
-        vulnerableAppEndPointData[currentId]["Detailed Information"][
-          currentKey
-        ]["AttackVectors"][index];
-      let curlPayload = attackVector["CurlPayload"];
-      let description = attackVector["Description"];
-      helpText =
-        helpText +
-        "<li><b>Description about the attack:</b> " +
-        description +
-        "<br/><b>Payload:</b> " +
-        curlPayload +
-        "</li>";
-    }
-    helpText = helpText + "</ol>";
-    document.getElementById("helpText").innerHTML = helpText;
-    document.getElementById("hideHelp").disabled = false;
+  document.getElementById("showHelp").disabled = true;
+  // Build the help content using DOM methods and text nodes to avoid XSS
+  const helpContainer = document.getElementById("helpText");
+  // Clear any existing content
+  while (helpContainer.firstChild) {
+    helpContainer.removeChild(helpContainer.firstChild);
+  }
+  const ol = document.createElement("ol");
+  for (let index in vulnerableAppEndPointData[currentId][
+    "Detailed Information"
+  ][currentKey]["AttackVectors"]) {
+    let attackVector =
+      vulnerableAppEndPointData[currentId]["Detailed Information"][
+        currentKey
+      ]["AttackVectors"][index];
+    let curlPayload = attackVector["CurlPayload"];
+    let description = attackVector["Description"];
+
+    const li = document.createElement("li");
+    const descLabel = document.createElement("b");
+    descLabel.textContent = "Description about the attack:";
+    li.appendChild(descLabel);
+    li.appendChild(document.createTextNode(" "));
+    li.appendChild(document.createTextNode(description || ""));
+    li.appendChild(document.createElement("br"));
+    const payloadLabel = document.createElement("b");
+    payloadLabel.textContent = "Payload:";
+    li.appendChild(payloadLabel);
+    li.appendChild(document.createTextNode(" "));
+    li.appendChild(document.createTextNode(curlPayload || ""));
+
+    ol.appendChild(li);
+  }
+  helpContainer.appendChild(ol);
+  document.getElementById("hideHelp").disabled = false;
   });
 
   document.getElementById("hideHelp").addEventListener("click", function () {
