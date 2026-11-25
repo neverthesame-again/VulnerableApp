@@ -12,36 +12,27 @@ addingEventListenerToLoadImageButton();
 
 function appendResponseCallback(data) {
   if (data.isValid) {
-    let container = document.getElementById("Information");
-    container.innerHTML = ""; // clear previous content
+    let tableInformation = '<table id="InfoTable">';
     let content = JSON.parse(data.content);
-    // build table using DOM APIs and safe textContent assignment to avoid XSS
-    let table = document.createElement("table");
-    table.id = "InfoTable";
     if (content.length > 0) {
-      // header
-      let headerRow = document.createElement("tr");
       for (let key in content[0]) {
-        let th = document.createElement("th");
-        th.id = "InfoColumn";
-        th.textContent = key;
-        headerRow.appendChild(th);
+        tableInformation =
+          tableInformation + '<th id="InfoColumn">' + key + "</th>";
       }
-      table.appendChild(headerRow);
     }
     for (let index in content) {
-      let row = document.createElement("tr");
-      row.id = "Info";
+      tableInformation = tableInformation + '<tr id="Info">';
       for (let key in content[index]) {
-        let td = document.createElement("td");
-        td.id = "InfoColumn";
-        // use textContent to safely insert untrusted data
-        td.textContent = content[index][key];
-        row.appendChild(td);
+        tableInformation =
+          tableInformation +
+          '<td id="InfoColumn">' +
+          content[index][key] +
+          "</td>";
       }
-      table.appendChild(row);
+      tableInformation = tableInformation + "</tr>";
     }
-    container.appendChild(table);
+    tableInformation = tableInformation + "</table>";
+    document.getElementById("Information").innerHTML = tableInformation;
   } else {
     document.getElementById("Information").innerHTML = "Unable to Load Users";
   }
