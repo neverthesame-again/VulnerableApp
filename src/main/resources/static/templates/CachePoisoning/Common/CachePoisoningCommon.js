@@ -57,7 +57,8 @@ export function setDemoUserCookie(value) {
 
 export function fetchDataCallback(data, request) {
   updateDiagnostics(request);
-  document.getElementById("cachePoisoningResponse").innerHTML = data.content;
+  const responseEl = document.getElementById("cachePoisoningResponse");
+  if (responseEl) responseEl.textContent = data.content;
 }
 
 function updateDiagnostics(request) {
