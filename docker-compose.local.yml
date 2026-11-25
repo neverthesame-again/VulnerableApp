@@ -36,8 +36,6 @@ services:
       image: sasanlabs/owasp-vulnerableapp-facade:latest
       volumes:
        - ./templates:/etc/nginx/templates
-      security_opt:
-       - no-new-privileges:true
       ports:
        - "80:80"
       environment:
