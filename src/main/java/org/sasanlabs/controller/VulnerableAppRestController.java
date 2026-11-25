@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -132,7 +133,7 @@ public class VulnerableAppRestController {
      * @throws UnknownHostException if the host of the application cannot be resolved
      */
     @GetMapping
-    @RequestMapping("/scanner/dast")
+    @RequestMapping(path = "/scanner/dast", method = RequestMethod.GET)
     public List<ScannerResponseBean> getDastScannerRelatedInformation(HttpServletRequest request)
             throws JsonProcessingException, UnknownHostException {
         return getAllSupportedEndPoints.getScannerRelatedEndPointInformation(
