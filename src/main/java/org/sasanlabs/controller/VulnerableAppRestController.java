@@ -21,6 +21,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -54,7 +55,7 @@ public class VulnerableAppRestController {
      * @throws JsonProcessingException if the information cannot be serialized to JSON
      */
     @GetMapping
-    @RequestMapping("/allEndPoint")
+    @RequestMapping(value = "/allEndPoint", method = RequestMethod.GET)
     public String allEndPoints() throws JsonProcessingException {
         return "<pre>"
                 + JSONSerializationUtils.serializeWithPrettyPrintJSON(
