@@ -26,6 +26,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -183,7 +184,7 @@ public class VulnerableAppRestController {
      * @return {@link ScannerMetaResponseBean}
      */
     @GetMapping
-    @RequestMapping("/scanner/metadata")
+    @RequestMapping(path = "/scanner/metadata", method = RequestMethod.GET)
     public ScannerMetaResponseBean getScannerRelatedMetaInformation() {
         return new ScannerMetaResponseBean(
                 Arrays.asList(VulnerabilityType.values()),
