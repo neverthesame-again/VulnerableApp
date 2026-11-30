@@ -110,7 +110,7 @@ function _callbackForInnerMasterOnClickEvent(
       vulnerableAppEndPointData[id]["Detailed Information"][key][
         "HtmlTemplate"
       ];
-    document.getElementById("vulnerabilityDescription").innerHTML =
+    document.getElementById("vulnerabilityDescription").textContent =
       vulnerableAppEndPointData[id]["Description"];
     let urlToFetchHtmlTemplate = htmlTemplate
       ? "/VulnerableApp/templates/" + vulnerabilitySelected + "/" + htmlTemplate
@@ -187,7 +187,7 @@ function createColumn(detailedInformationArray, key) {
   span.classList.add(
     isSecure ? "secure-variant-tooltip-text" : "unsecure-variant-tooltip-text"
   );
-  span.innerHTML = isSecure ? variantTooltip.secure : variantTooltip.unsecure;
+  span.textContent = isSecure ? variantTooltip.secure : variantTooltip.unsecure;
   svgWithTooltip.appendChild(span);
   svgWithTooltip.appendChild(_getSvgElementForVariant(isSecure));
   column.appendChild(svgWithTooltip);
@@ -241,13 +241,17 @@ function handleElementAutoSelection(vulnerableAppEndPointData, id = 0) {
   }
 
   if (id === 0) {
-    detailTitle.innerHTML = vulnerableAppEndPointData[id]["Description"];
+    detailTitle.textContent = String(vulnerableAppEndPointData[id]["Description"]);
   } else {
-    innerMaster.innerHTML = "";
+    // Remove child nodes explicitly instead of assigning to innerHTML to avoid
+    // interpreting any HTML from untrusted data while preserving the clearing behavior.
+    while (innerMaster.firstChild) {
+      innerMaster.removeChild(innerMaster.firstChild);
+    }
   }
 
   vulnerabilitySelected = vulnerableAppEndPointData[id]["Name"];
-  detailTitle.innerHTML = vulnerableAppEndPointData[id]["Description"];
+  detailTitle.textContent = String(vulnerableAppEndPointData[id]["Description"]);
   appendNewColumn(vulnerableAppEndPointData, id);
 }
 
@@ -412,28 +416,41 @@ function _clearHelp() {
 
 function _addingEventListenerToShowHideHelpButton(vulnerableAppEndPointData) {
   document.getElementById("showHelp").addEventListener("click", function () {
-    document.getElementById("showHelp").disabled = true;
-    let helpText = "<ol>";
-    for (let index in vulnerableAppEndPointData[currentId][
-      "Detailed Information"
-    ][currentKey]["AttackVectors"]) {
-      let attackVector =
-        vulnerableAppEndPointData[currentId]["Detailed Information"][
-          currentKey
-        ]["AttackVectors"][index];
-      let curlPayload = attackVector["CurlPayload"];
-      let description = attackVector["Description"];
-      helpText =
-        helpText +
-        "<li><b>Description about the attack:</b> " +
-        description +
-        "<br/><b>Payload:</b> " +
-        curlPayload +
-        "</li>";
-    }
-    helpText = helpText + "</ol>";
-    document.getElementById("helpText").innerHTML = helpText;
-    document.getElementById("hideHelp").disabled = false;
+  document.getElementById("showHelp").disabled = true;
+  // Build the help content using DOM methods and text nodes to avoid XSS
+  const helpContainer = document.getElementById("helpText");
+  // Clear any existing content
+  while (helpContainer.firstChild) {
+    helpContainer.removeChild(helpContainer.firstChild);
+  }
+  const ol = document.createElement("ol");
+  for (let index in vulnerableAppEndPointData[currentId][
+    "Detailed Information"
+  ][currentKey]["AttackVectors"]) {
+    let attackVector =
+      vulnerableAppEndPointData[currentId]["Detailed Information"][
+        currentKey
+      ]["AttackVectors"][index];
+    let curlPayload = attackVector["CurlPayload"];
+    let description = attackVector["Description"];
+
+    const li = document.createElement("li");
+    const descLabel = document.createElement("b");
+    descLabel.textContent = "Description about the attack:";
+    li.appendChild(descLabel);
+    li.appendChild(document.createTextNode(" "));
+    li.appendChild(document.createTextNode(description || ""));
+    li.appendChild(document.createElement("br"));
+    const payloadLabel = document.createElement("b");
+    payloadLabel.textContent = "Payload:";
+    li.appendChild(payloadLabel);
+    li.appendChild(document.createTextNode(" "));
+    li.appendChild(document.createTextNode(curlPayload || ""));
+
+    ol.appendChild(li);
+  }
+  helpContainer.appendChild(ol);
+  document.getElementById("hideHelp").disabled = false;
   });
 
   document.getElementById("hideHelp").addEventListener("click", function () {
